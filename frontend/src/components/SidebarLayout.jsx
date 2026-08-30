@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, AlertTriangle, Truck, Package, ShieldCheck, BarChart2, Settings, Hexagon } from 'lucide-react';
+import { LayoutDashboard, AlertTriangle, Truck, Package, ShieldCheck, BarChart2, Settings, Hexagon, Play } from 'lucide-react';
 
 const SidebarLayout = ({ children }) => {
   return (
@@ -41,6 +41,27 @@ const SidebarLayout = ({ children }) => {
         </div>
         
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexGrow: 1 }}>
+          <NavLink 
+            to="/command-center" 
+            style={({ isActive }) => ({
+              color: 'white',
+              backgroundColor: isActive ? '#1d4ed8' : 'var(--accent-blue)',
+              borderRadius: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '12px 16px',
+              fontWeight: 700,
+              transition: 'all 0.2s ease',
+              textDecoration: 'none',
+              marginBottom: '12px',
+              boxShadow: '0 4px 12px rgba(37,99,235,0.15)'
+            })}
+          >
+            <Play size={18} fill="white" />
+            <span style={{ fontSize: '0.95rem' }}>Command Center</span>
+          </NavLink>
+          
           <SidebarItem to="/" icon={<LayoutDashboard size={20} />} label="Overview" exact />
           <SidebarItem to="/disruptions" icon={<AlertTriangle size={20} />} label="Disruptions" />
           <SidebarItem to="/shipments" icon={<Truck size={20} />} label="Shipments" />
