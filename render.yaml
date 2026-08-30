@@ -1,11 +1,10 @@
 services:
-  # Backend Service
+  # Single Combined Web Service
   - type: web
-    name: resilichain-backend
+    name: resilichain
     env: node
-    region: oregon
-    rootDir: backend
-    buildCommand: npm install
+    region: virginia
+    buildCommand: npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
@@ -14,18 +13,3 @@ services:
         value: 10000
       - key: MONGODB_URI
         sync: false # Requires user to provide this manually via Render Dashboard
-
-  # Frontend Service
-  - type: web
-    name: resilichain-frontend
-    env: static
-    region: oregon
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          type: web
-          name: resilichain-backend
-          envVarKey: RENDER_EXTERNAL_URL

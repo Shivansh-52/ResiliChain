@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const connectDB = require('./config/db');
+const path = require('path');
+const fs = require('fs');
 
 const signalRoutes = require('./routes/signals');
 const disruptionsRouter = require('./routes/disruptions');
@@ -55,6 +57,16 @@ app.use('/api/learning', learningRouter);
 app.use('/api/reporting', reportingRouter);
 app.use('/api/pipeline', pipelineRouter);
 app.use('/api/scenarios', scenariosRouter);
+
+// Serve static frontend assets if built
+const frontendDistPath = path.join(__dirname, '../frontend/dist');
+if (fs.existsSync(frontendDistPath)) {
+  console.log('Serving static files from:', frontendDistPath);
+  app.use(express.static(frontendDistPath));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+}
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {
