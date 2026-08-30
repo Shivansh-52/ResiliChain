@@ -37,7 +37,17 @@ connectDB().then((isConnected) => {
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'RESILICHAIN Backend Running' });
+  const mongoose = require('mongoose');
+  const dbState = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  res.json({
+    status: 'OK',
+    service: 'ResiliChain Backend',
+    version: '1.0.0',
+    timestamp: new Date().toISOString(),
+    uptime_seconds: Math.floor(process.uptime()),
+    environment: process.env.NODE_ENV || 'development',
+    database: dbState[mongoose.connection.readyState] || 'unknown'
+  });
 });
 
 app.use('/api/signals', signalRoutes);
