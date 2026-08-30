@@ -1,0 +1,3110 @@
+﻿
+> backend@1.0.0 test
+> jest
+
+node.exe : FAIL tests/nepalScenario.test.js
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL tests/nepalScenario.test.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+(node:19064) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19064) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+FAIL tests/legacyCompatibility.test.js
+  ΓùÅ Legacy Data Compatibility ΓÇ║ should successfully create and validate a Product without dataset_id or 
+seed_version
+
+    expect(received).toBeUndefined()
+
+    Received: [ValidationError: Product validation failed: criticality: `LOW` is not a valid enum value for path 
+`criticality`.]
+
+    [0m [90m 24 |[39m
+     [90m 25 |[39m     [36mconst[39m error [33m=[39m legacyProduct[33m.[39mvalidateSync()[33m;[39m
+    [31m[1m>[22m[39m[90m 26 |[39m     expect(error)[33m.[39mtoBeUndefined()[33m;[39m [90m// Should have no 
+validation errors[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 27 |[39m     
+     [90m 28 |[39m     [90m// Check that it gets the default data_mode[39m
+     [90m 29 |[39m     expect(legacyProduct[33m.[39mdata_mode)[33m.[39mtoBe([32m'SYNTHETIC'[39m)[33m;[39m[0m
+
+      at Object.toBeUndefined (tests/legacyCompatibility.test.js:26:19)
+
+FAIL tests/productionDemand.test.js
+  ΓùÅ Console
+
+    console.log
+      Starting deterministic generation (Seed: 20260830)...
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:7:13)
+
+    console.log
+      
+      --- PART E2 VALIDATION ---
+
+      at InventoryBatchGenerator.log [as validateE2] (scripts/synthetic/inventoryBatchGenerator.js:340:17)
+
+    console.log
+      
+      --- PART E3 (NEPAL SCENARIO) VALIDATION ---
+
+      at NepalScenarioGenerator.log [as validateE3] (scripts/synthetic/nepalScenarioGenerator.js:168:17)
+
+    console.log
+      
+      --- PART G (PRODUCTION + DEMAND) VALIDATION ---
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:145:17)
+
+    console.log
+      PASS: ProductionOrders count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:154:21)
+
+    console.log
+      PASS: Demand count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:161:21)
+
+    console.log
+      PASS: Nepal critical vaccine production exists
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:234:21)
+
+    console.log
+      PASS: Nepal demand exists and is correctly structured
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:250:21)
+
+    console.log
+      PASS: Part E/F regression check passed.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:79:17)
+
+    console.log
+      Generated:
+          Facilities: 75
+          Suppliers: 41
+          Warehouses: 28
+          Products: 15
+          Materials: 26
+          Inventory: 68
+          Batches: 102
+          Demand: 41
+          Disruptions: 1
+          Production Orders: 41
+          Purchase Orders: 121
+          Shipments: 82
+          Routes: 70
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:82:13)
+
+    console.log
+      
+          --- E2 BATCH METRICS ---
+          Released: 90
+          Expired: 8
+          Quarantined: 3
+          Rejected: 1
+          Usable Qty: 3794098
+          Excluded Qty: 205358
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:97:13)
+
+    console.log
+      Part C and D generators pass constraint checks.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:114:30)
+
+    console.log
+      Starting deterministic generation (Seed: 20260830)...
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:7:13)
+
+    console.log
+      
+      --- PART E2 VALIDATION ---
+
+      at InventoryBatchGenerator.log [as validateE2] (scripts/synthetic/inventoryBatchGenerator.js:340:17)
+
+    console.log
+      
+      --- PART E3 (NEPAL SCENARIO) VALIDATION ---
+
+      at NepalScenarioGenerator.log [as validateE3] (scripts/synthetic/nepalScenarioGenerator.js:168:17)
+
+    console.log
+      
+      --- PART G (PRODUCTION + DEMAND) VALIDATION ---
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:145:17)
+
+    console.log
+      PASS: ProductionOrders count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:154:21)
+
+    console.log
+      PASS: Demand count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:161:21)
+
+    console.log
+      PASS: Nepal critical vaccine production exists
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:234:21)
+
+    console.log
+      PASS: Nepal demand exists and is correctly structured
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:250:21)
+
+    console.log
+      PASS: Part E/F regression check passed.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:79:17)
+
+    console.log
+      Generated:
+          Facilities: 75
+          Suppliers: 41
+          Warehouses: 28
+          Products: 15
+          Materials: 26
+          Inventory: 68
+          Batches: 102
+          Demand: 41
+          Disruptions: 1
+          Production Orders: 41
+          Purchase Orders: 121
+          Shipments: 82
+          Routes: 70
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:82:13)
+
+    console.log
+      
+          --- E2 BATCH METRICS ---
+          Released: 90
+          Expired: 8
+          Quarantined: 3
+          Rejected: 1
+          Usable Qty: 3794098
+          Excluded Qty: 205358
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:97:13)
+
+    console.log
+      Part C and D generators pass constraint checks.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:114:30)
+
+  ΓùÅ Part G: Production and Demand Synthetic Generation ΓÇ║ H & I. Capacity and Demand Validation
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Matcher error: received value must be a number or bigint
+
+    Received has value: undefined
+
+    [0m [90m 49 |[39m         }
+     [90m 50 |[39m         [36mfor[39m ([36mconst[39m d [36mof[39m graph[33m.[39mdemand) {
+    [31m[1m>[22m[39m[90m 51 |[39m             
+expect(d[33m.[39mdaily_demand)[33m.[39mtoBeGreaterThanOrEqual([35m0[39m)[33m;[39m
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 52 |[39m         }
+     [90m 53 |[39m     })[33m;[39m
+     [90m 54 |[39m[0m
+
+      at Object.toBeGreaterThanOrEqual (tests/productionDemand.test.js:51:36)
+
+FAIL tests/logisticsGraph.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+FAIL tests/inventoryFinal.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+FAIL tests/agent8.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+FAIL tests/agent7.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+  ΓùÅ  process.exit called with "0"
+
+    [0m [90m 45 |[39m
+     [90m 46 |[39m console[33m.[39mlog([32m'All tests passed successfully!'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 47 |[39m process[33m.[39mexit([35m0[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 48 |[39m[0m
+
+      at Object.exit (tests/geospatial.test.js:47:9)
+FAIL tests/integrations.test.js
+  ΓùÅ Integrations API ΓÇ║ should return integration statuses
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 6
+
+    [0m [90m 12 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m 
+request(app)[33m.[39m[36mget[39m([32m'/api/integrations/status'[39m)[33m;[39m
+     [90m 13 |[39m     expect(res[33m.[39mstatusCode)[33m.[39mtoEqual([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 14 |[39m     
+expect(res[33m.[39mbody[33m.[39mlength)[33m.[39mtoBe([35m4[39m)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 15 |[39m     
+     [90m 16 |[39m     [36mconst[39m wto [33m=[39m res[33m.[39mbody[33m.[39mfind(i [33m=>[39m 
+i[33m.[39mname [33m===[39m [32m'WTO'[39m)[33m;[39m
+     [90m 17 |[39m     expect(wto)[33m.[39mtoBeDefined()[33m;[39m[0m
+
+      at Object.toBe (tests/integrations.test.js:14:29)
+
+FAIL tests/geospatial.test.js
+  ΓùÅ Test suite failed to run
+
+    A jest worker process (pid=16580) crashed for an unknown reason: exitCode=0
+
+      at ChildProcessWorker._onExit (node_modules/jest-worker/build/index.js:964:23)
+
+FAIL tests/agent5.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+FAIL tests/agent6.test.js
+  ΓùÅ Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/index.js:1054:18)
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+PASS tests/syntheticIsolation.test.js
+PASS tests/severityEngine.test.js
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Running Impact Analysis...".
+
+    [0m [90m 14 |[39m
+     [90m 15 |[39m     [90m// 2. Impact Analysis[39m
+    [31m[1m>[22m[39m[90m 16 |[39m     console[33m.[39mlog([32m"Running Impact Analysis..."[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 17 |[39m     [36mconst[39m impactRes [33m=[39m [36mawait[39m 
+axios[33m.[39mpost([32m`${API_BASE}/impact-analysis/${eventId}`[39m)[33m;[39m
+     [90m 18 |[39m     [36mconst[39m impactId [33m=[39m 
+impactRes[33m.[39mdata[33m.[39mimpact[33m.[39mimpact_id[33m;[39m
+     [90m 19 |[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent5.test.js:16:13)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Running Impact Analysis...".
+
+    [0m [90m 14 |[39m
+     [90m 15 |[39m     [90m// 2. Impact Analysis[39m
+    [31m[1m>[22m[39m[90m 16 |[39m     console[33m.[39mlog([32m"Running Impact Analysis..."[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 17 |[39m     [36mconst[39m impactRes [33m=[39m [36mawait[39m 
+axios[33m.[39mpost([32m`${API_BASE}/impact-analysis/${eventId}`[39m)[33m;[39m
+     [90m 18 |[39m     [36mconst[39m impactId [33m=[39m 
+impactRes[33m.[39mdata[33m.[39mimpact[33m.[39mimpact_id[33m;[39m
+     [90m 19 |[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent6.test.js:16:13)
+
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+      at passwordDigest (node_modules/mongodb/src/cmap/auth/scram.ts:234:18)
+      at continueScramConversation (node_modules/mongodb/src/cmap/auth/scram.ts:136:54)
+      at executeScram (node_modules/mongodb/src/cmap/auth/scram.ts:113:9)
+      at ScramSHA1.auth (node_modules/mongodb/src/cmap/auth/scram.ts:59:12)
+      at performInitialHandshake (node_modules/mongodb/src/cmap/connect.ts:171:7)
+      at connect (node_modules/mongodb/src/cmap/connect.ts:48:5)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+      at passwordDigest (node_modules/mongodb/src/cmap/auth/scram.ts:234:18)
+      at continueScramConversation (node_modules/mongodb/src/cmap/auth/scram.ts:136:54)
+      at executeScram (node_modules/mongodb/src/cmap/auth/scram.ts:113:9)
+      at ScramSHA1.auth (node_modules/mongodb/src/cmap/auth/scram.ts:59:12)
+      at performInitialHandshake (node_modules/mongodb/src/cmap/connect.ts:171:7)
+      at connect (node_modules/mongodb/src/cmap/connect.ts:48:5)
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Γ¥î MongoDB connection failed: Cannot read properties of undefined (reading 'getFips')".
+
+    [0m [90m 13 |[39m     [36mreturn[39m [36mtrue[39m[33m;[39m
+     [90m 14 |[39m   } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 15 |[39m     console[33m.[39merror([32m'Γ¥î MongoDB connection 
+failed:'[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 16 |[39m     [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 17 |[39m   }
+     [90m 18 |[39m }[0m
+
+      at console.error (node_modules/@jest/console/build/index.js:124:10)
+      at error (config/db.js:15:13)
+      at runTests (tests/agent8.test.js:7:3)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Γ¥î MongoDB connection failed: Cannot read properties of undefined (reading 'getFips')".
+
+    [0m [90m 13 |[39m     [36mreturn[39m [36mtrue[39m[33m;[39m
+     [90m 14 |[39m   } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 15 |[39m     console[33m.[39merror([32m'Γ¥î MongoDB connection 
+failed:'[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 16 |[39m     [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 17 |[39m   }
+     [90m 18 |[39m }[0m
+
+      at console.error (node_modules/@jest/console/build/index.js:124:10)
+      at error (config/db.js:15:13)
+      at runTests (tests/agent7.test.js:7:3)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Starting Agent 7 Compliance Engine Tests...
+    ".
+
+    [0m [90m  6 |[39m [36masync[39m [36mfunction[39m runTests() {
+     [90m  7 |[39m   [36mawait[39m connectDB()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m   console[33m.[39mlog([32m"Starting Agent 7 Compliance Engine 
+Tests...\n"[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m  9 |[39m
+     [90m 10 |[39m   [36mconst[39m basePayload [33m=[39m {
+     [90m 11 |[39m     disruption_event_id[33m:[39m [32m'EVT-TEST'[39m[33m,[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent7.test.js:8:11)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Test: Flagship Valid Scenario".
+
+    [0m [90m 31 |[39m
+     [90m 32 |[39m   [36mconst[39m runTest [33m=[39m [36masync[39m (name[33m,[39m modifications[33m,[39m 
+expectedResult) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 33 |[39m     console[33m.[39mlog([32m`Test: ${name}`[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 34 |[39m     [36mconst[39m payload [33m=[39m { [33m...[39mbasePayload[33m,[39m 
+[33m...[39mmodifications }[33m;[39m
+     [90m 35 |[39m     [36mconst[39m result [33m=[39m [36mawait[39m 
+complianceAgent[33m.[39mrunComplianceCheck(payload)[33m;[39m
+     [90m 36 |[39m     [0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent7.test.js:33:13)
+      at runTest (tests/agent7.test.js:51:22)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Starting Agent 8 Guardian Engine Tests...
+    ".
+
+    [0m [90m  6 |[39m [36masync[39m [36mfunction[39m runTests() {
+     [90m  7 |[39m   [36mawait[39m connectDB()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m   console[33m.[39mlog([32m"Starting Agent 8 Guardian Engine 
+Tests...\n"[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m  9 |[39m
+     [90m 10 |[39m   [36mconst[39m basePayload [33m=[39m {
+     [90m 11 |[39m     disruption_event_id[33m:[39m [32m'EVT-TEST'[39m[33m,[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent8.test.js:8:11)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Test 1: Valid Package".
+
+    [0m [90m 57 |[39m   [36mconst[39m runTest [33m=[39m [36masync[39m (name[33m,[39m 
+modifications[33m,[39m expectedResult[33m,[39m expectedExplanation [33m=[39m [36mnull[39m) [33m=>[39m {
+     [90m 58 |[39m     testCount[33m++[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 59 |[39m     console[33m.[39mlog([32m`Test ${testCount}: ${name}`[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 60 |[39m     [36mconst[39m payload [33m=[39m 
+[33mJSON[39m[33m.[39mparse([33mJSON[39m[33m.[39mstringify(basePayload))[33m;[39m
+     [90m 61 |[39m     
+     [90m 62 |[39m     [90m// Deep merge modifications manually for test purposes[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at log (tests/agent8.test.js:59:13)
+      at runTest (tests/agent8.test.js:92:9)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "[AGENT 7] Starting Governance & Compliance Check for Disruption: EVT-TEST".
+
+    [0m [90m  7 |[39m   [36masync[39m runComplianceCheck(payload) {
+     [90m  8 |[39m     [36mtry[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m       console[33m.[39mlog([32m`[AGENT 7] Starting Governance & Compliance 
+Check for Disruption: ${payload.disruption_event_id}`[39m)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 10 |[39m       
+     [90m 11 |[39m       [36mconst[39m { findings[33m,[39m overallResult } [33m=[39m 
+complianceService[33m.[39mrunAll(payload)[33m;[39m
+     [90m 12 |[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at ComplianceAgent.log [as runComplianceCheck] (agents/08_complianceGovernance/complianceAgent.js:9:15)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "[AGENT 8] Starting Guardian Validation for Disruption: EVT-TEST".
+
+    [0m [90m  7 |[39m   [36masync[39m validateDecisionPackage(payload) {
+     [90m  8 |[39m     [36mtry[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m       console[33m.[39mlog([32m`[AGENT 8] Starting Guardian Validation for 
+Disruption: ${payload.disruption_event_id}`[39m)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 10 |[39m       
+     [90m 11 |[39m       [36mconst[39m { checks[33m,[39m overallStatus } [33m=[39m 
+guardianService[33m.[39mrunAll(payload)[33m;[39m
+     [90m 12 |[39m       [36mconst[39m hash [33m=[39m 
+guardianService[33m.[39mhashDecisionPackage(payload)[33m;[39m[0m
+
+      at console.log (node_modules/@jest/console/build/index.js:147:10)
+      at GuardianAgent.log [as validateDecisionPackage] (agents/09_guardianValidation/guardianAgent.js:9:15)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+    [0m [90m 14 |[39m       [36mconst[39m validationId [33m=[39m 
+[32m`GRD-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 15 |[39m
+    [31m[1m>[22m[39m[90m 16 |[39m       [36mconst[39m validation [33m=[39m [36mnew[39m 
+[33mGuardianValidation[39m({
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 17 |[39m         guardian_validation_id[33m:[39m validationId[33m,[39m
+     [90m 18 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 19 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:37)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at GuardianAgent.validateDecisionPackage (agents/09_guardianValidation/guardianAgent.js:16:26)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:37)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+    [0m [90m 14 |[39m       [36mconst[39m validationId [33m=[39m 
+[32m`GRD-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 15 |[39m
+    [31m[1m>[22m[39m[90m 16 |[39m       [36mconst[39m validation [33m=[39m [36mnew[39m 
+[33mGuardianValidation[39m({
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 17 |[39m         guardian_validation_id[33m:[39m validationId[33m,[39m
+     [90m 18 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 19 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at model.resetId (node_modules/mongoose/lib/schema/objectId.js:298:27)
+      at SchemaObjectId.SchemaType._applySetters (node_modules/mongoose/lib/schemaType.js:1369:20)
+      at SchemaObjectId.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1394:16)
+      at SchemaObjectId.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at GuardianAgent.validateDecisionPackage (agents/09_guardianValidation/guardianAgent.js:16:26)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+    [0m [90m 14 |[39m       [36mconst[39m validationId [33m=[39m 
+[32m`GRD-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 15 |[39m
+    [31m[1m>[22m[39m[90m 16 |[39m       [36mconst[39m validation [33m=[39m [36mnew[39m 
+[33mGuardianValidation[39m({
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 17 |[39m         guardian_validation_id[33m:[39m validationId[33m,[39m
+     [90m 18 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 19 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at model.Document.$__set (node_modules/mongoose/lib/document.js:1746:26)
+      at model.$set (node_modules/mongoose/lib/document.js:1571:10)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at GuardianAgent.validateDecisionPackage (agents/09_guardianValidation/guardianAgent.js:16:26)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at model.resetId (node_modules/mongoose/lib/schema/objectId.js:298:27)
+      at SchemaObjectId.SchemaType._applySetters (node_modules/mongoose/lib/schemaType.js:1369:20)
+      at SchemaObjectId.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1394:16)
+      at SchemaObjectId.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at model.Document.$__set (node_modules/mongoose/lib/document.js:1746:26)
+      at model.$set (node_modules/mongoose/lib/document.js:1571:10)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:384:53)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+    [0m [90m 14 |[39m       [36mconst[39m validationId [33m=[39m 
+[32m`GRD-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 15 |[39m
+    [31m[1m>[22m[39m[90m 16 |[39m       [36mconst[39m validation [33m=[39m [36mnew[39m 
+[33mGuardianValidation[39m({
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 17 |[39m         guardian_validation_id[33m:[39m validationId[33m,[39m
+     [90m 18 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 19 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:384:53)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at GuardianAgent.validateDecisionPackage (agents/09_guardianValidation/guardianAgent.js:16:26)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent8.test.js.
+
+    [0m [90m 14 |[39m       [36mconst[39m validationId [33m=[39m 
+[32m`GRD-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 15 |[39m
+    [31m[1m>[22m[39m[90m 16 |[39m       [36mconst[39m validation [33m=[39m [36mnew[39m 
+[33mGuardianValidation[39m({
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 17 |[39m         guardian_validation_id[33m:[39m validationId[33m,[39m
+     [90m 18 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 19 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaDocumentArray.getDefault (node_modules/mongoose/lib/schema/documentArray.js:345:53)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:198:5)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at GuardianAgent.validateDecisionPackage (agents/09_guardianValidation/guardianAgent.js:16:26)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+ReferenceError: You are trying to `require` a file after the Jest environment has been torn down. From 
+tests/agent7.test.js.
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at SchemaDocumentArray.getDefault (node_modules/mongoose/lib/schema/documentArray.js:345:53)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:198:5)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Guardian Agent Error: TypeError: Cannot read properties of undefined (reading 'length')
+        at GuardianAgent.length [as validateDecisionPackage] (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilic
+hain\backend\agents\09_guardianValidation\guardianAgent.js:44:40)
+        at validateDecisionPackage 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent8.test.js:71:40)
+        at runTest (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent8.test.js:92:9)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)".
+
+    [0m [90m 42 |[39m
+     [90m 43 |[39m       [90m// Generate Learning signals[39m
+    [31m[1m>[22m[39m[90m 44 |[39m       [36mif[39m (validation[33m.[39mcritical_failures[33m.[39mlength 
+[33m>[39m [35m0[39m [33m||[39m validation[33m.[39minconsistencies[33m.[39mlength [33m>[39m [35m0[39m) {
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 45 |[39m          
+validation[33m.[39mlearning_signals[33m.[39mpush([32m'REPEATED_CALCULATION_MISMATCH'[39m)[33m;[39m
+     [90m 46 |[39m          [90m// We would add more specific ones based on the explanation fields in reality[39m
+     [90m 47 |[39m       }[0m
+
+      at GuardianAgent.length [as validateDecisionPackage] (agents/09_guardianValidation/guardianAgent.js:44:40)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5)".
+      at GuardianAgent.error [as validateDecisionPackage] (agents/09_guardianValidation/guardianAgent.js:54:15)
+      at validateDecisionPackage (tests/agent8.test.js:71:40)
+      at runTest (tests/agent8.test.js:92:9)
+
+TypeError: Cannot read properties of undefined (reading 'length')
+    at GuardianAgent.length [as validateDecisionPackage] (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain
+\backend\agents\09_guardianValidation\guardianAgent.js:44:40)
+    at validateDecisionPackage 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent8.test.js:71:40)
+    at runTest (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent8.test.js:92:9)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Compliance Agent Error: ValidationError: ComplianceAnalysis validation failed: evidence: Cannot 
+read properties of undefined (reading 'Array'), conflicts: Cannot read properties of undefined (reading 'Array'), 
+assumptions: Cannot read properties of undefined (reading 'Array'), data_provenance: Cannot read properties of 
+undefined (reading 'Array'), _id: Right-hand side of 'instanceof' is not an object, findings: Cast to Array failed for 
+value "[
+      {
+        rule_id: 'SUPPLIER-001',
+        rule_name: 'Supplier Eligibility',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+      },
+      {
+        rule_id: 'FACILITY-001',
+        rule_name: 'Facility Eligibility',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Facilities FAC-A and FAC-DEST are active.'
+      },
+      {
+        rule_id: 'BATCH-001',
+        rule_name: 'Expired Batch',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'No expired batches.',
+        explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+      },
+      {
+        rule_id: 'BATCH-002',
+        rule_name: 'Rejected Batch',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'No rejected batches.',
+        explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+      },
+      {
+        rule_id: 'BATCH-003',
+        rule_name: 'Quarantined Batch',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'No quarantined batches.',
+        explanation: 'Quarantined batches require explicit manual review before use.'
+      },
+      {
+        rule_id: 'COLDCHAIN-001',
+        rule_name: 'Chain of Custody',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'Cold-chain integrity verified from source to destination.',
+        explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+      },
+      {
+        rule_id: 'QTY-001',
+        rule_name: 'Quantity Consistency',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'Quantity is consistent with eligible inventory.',
+        explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+      },
+      {
+        rule_id: 'CONSISTENCY-001',
+        rule_name: 'Cross-Agent Consistency',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'All upstream agents aligned.',
+        explanation: 'All preceding agents must agree on the feasibility of the plan.'
+      },
+      {
+        rule_id: 'JURISDICTION-001',
+        rule_name: 'Jurisdictional Review',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Jurisdictional constraints satisfied or not applicable.',
+        explanation: 'Cross-border movements require external regulatory verification.'
+      },
+      {
+        rule_id: 'DATA-001',
+        rule_name: 'Critical Data Freshness',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Data freshness within acceptable limits.',
+        explanation: 'Data older than 24 hours requires review.'
+      }
+    ]" (type Array) at path "findings" because of "TypeError", blocking_issues: Cast to Array failed for value "[]" 
+(type Array) at path "blocking_issues" because of "TypeError", warnings: Cast to Array failed for value "[]" (type 
+Array) at path "warnings" because of "TypeError", review_required_items: Cast to Array failed for value "[]" (type 
+Array) at path "review_required_items" because of "TypeError", rule_results: Cast to Array failed for value "[
+      {
+        rule_id: 'SUPPLIER-001',
+        rule_name: 'Supplier Eligibility',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+      },
+      {
+        rule_id: 'FACILITY-001',
+        rule_name: 'Facility Eligibility',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Facilities FAC-A and FAC-DEST are active.'
+      },
+      {
+        rule_id: 'BATCH-001',
+        rule_name: 'Expired Batch',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'No expired batches.',
+        explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+      },
+      {
+        rule_id: 'BATCH-002',
+        rule_name: 'Rejected Batch',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'No rejected batches.',
+        explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+      },
+      {
+        rule_id: 'BATCH-003',
+        rule_name: 'Quarantined Batch',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'No quarantined batches.',
+        explanation: 'Quarantined batches require explicit manual review before use.'
+      },
+      {
+        rule_id: 'COLDCHAIN-001',
+        rule_name: 'Chain of Custody',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'Cold-chain integrity verified from source to destination.',
+        explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+      },
+      {
+        rule_id: 'QTY-001',
+        rule_name: 'Quantity Consistency',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'Quantity is consistent with eligible inventory.',
+        explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+      },
+      {
+        rule_id: 'CONSISTENCY-001',
+        rule_name: 'Cross-Agent Consistency',
+        result: 'PASS',
+        severity: 'BLOCKING',
+        evidence: 'All upstream agents aligned.',
+        explanation: 'All preceding agents must agree on the feasibility of the plan.'
+      },
+      {
+        rule_id: 'JURISDICTION-001',
+        rule_name: 'Jurisdictional Review',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Jurisdictional constraints satisfied or not applicable.',
+        explanation: 'Cross-border movements require external regulatory verification.'
+      },
+      {
+        rule_id: 'DATA-001',
+        rule_name: 'Critical Data Freshness',
+        result: 'PASS',
+        severity: 'REVIEW',
+        evidence: 'Data freshness within acceptable limits.',
+        explanation: 'Data older than 24 hours requires review.'
+      }
+    ]" (type Array) at path "rule_results" because of "TypeError"
+        at model.Document.invalidate 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:3572:32)
+        at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\l
+ib\helpers\document\applyDefaults.js:83:13)
+        at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+        at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+        at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+        at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\ag
+ents\08_complianceGovernance\complianceAgent.js:19:24)
+        at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+        at runTest (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+      errors: {
+        evidence: TypeError: Cannot read properties of undefined (reading 'Array')
+            at SchemaArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mon
+goose\lib\schema\array.js:334:56)
+            at SchemaArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+            at SchemaArray.getDefault 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1340:25)
+            at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\helpers\document\applyDefaults.js:81:20)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5),
+        conflicts: TypeError: Cannot read properties of undefined (reading 'Array')
+            at SchemaArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mon
+goose\lib\schema\array.js:334:56)
+            at SchemaArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+            at SchemaArray.getDefault 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1340:25)
+            at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\helpers\document\applyDefaults.js:81:20)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5),
+        assumptions: TypeError: Cannot read properties of undefined (reading 'Array')
+            at SchemaArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mon
+goose\lib\schema\array.js:334:56)
+            at SchemaArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+            at SchemaArray.getDefault 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1340:25)
+            at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\helpers\document\applyDefaults.js:81:20)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5),
+        data_provenance: TypeError: Cannot read properties of undefined (reading 'Array')
+            at SchemaArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mon
+goose\lib\schema\array.js:334:56)
+            at SchemaArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+            at SchemaArray.getDefault 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1340:25)
+            at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\helpers\document\applyDefaults.js:81:20)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5),
+        _id: TypeError: Right-hand side of 'instanceof' is not an object
+            at model.resetId (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\schema\objectId.js:300:12)
+            at SchemaObjectId.SchemaType._applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1369:20)
+            at SchemaObjectId.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1394:16)
+            at SchemaObjectId.getDefault 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1340:25)
+            at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoo
+se\lib\helpers\document\applyDefaults.js:81:20)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5),
+        findings: CastError: Cast to Array failed for value "[
+          {
+            rule_id: 'SUPPLIER-001',
+            rule_name: 'Supplier Eligibility',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+          },
+          {
+            rule_id: 'FACILITY-001',
+            rule_name: 'Facility Eligibility',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Facilities FAC-A and FAC-DEST are active.'
+          },
+          {
+            rule_id: 'BATCH-001',
+            rule_name: 'Expired Batch',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'No expired batches.',
+            explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+          },
+          {
+            rule_id: 'BATCH-002',
+            rule_name: 'Rejected Batch',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'No rejected batches.',
+            explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+          },
+          {
+            rule_id: 'BATCH-003',
+            rule_name: 'Quarantined Batch',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'No quarantined batches.',
+            explanation: 'Quarantined batches require explicit manual review before use.'
+          },
+          {
+            rule_id: 'COLDCHAIN-001',
+            rule_name: 'Chain of Custody',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'Cold-chain integrity verified from source to destination.',
+            explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+          },
+          {
+            rule_id: 'QTY-001',
+            rule_name: 'Quantity Consistency',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'Quantity is consistent with eligible inventory.',
+            explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+          },
+          {
+            rule_id: 'CONSISTENCY-001',
+            rule_name: 'Cross-Agent Consistency',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'All upstream agents aligned.',
+            explanation: 'All preceding agents must agree on the feasibility of the plan.'
+          },
+          {
+            rule_id: 'JURISDICTION-001',
+            rule_name: 'Jurisdictional Review',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Jurisdictional constraints satisfied or not applicable.',
+            explanation: 'Cross-border movements require external regulatory verification.'
+          },
+          {
+            rule_id: 'DATA-001',
+            rule_name: 'Critical Data Freshness',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Data freshness within acceptable limits.',
+            explanation: 'Data older than 24 hours requires review.'
+          }
+        ]" (type Array) at path "findings" because of "TypeError"
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1556:9)
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+          stringValue: '"[\n' +
+            '  {\n' +
+            "    rule_id: 'SUPPLIER-001',\n" +
+            "    rule_name: 'Supplier Eligibility',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Supplier SUP-001 enterprise-configured eligible.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'FACILITY-001',\n" +
+            "    rule_name: 'Facility Eligibility',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Facilities FAC-A and FAC-DEST are active.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-001',\n" +
+            "    rule_name: 'Expired Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'No expired batches.',\n" +
+            "    explanation: 'Expired batches cannot be included in a proposed recovery plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-002',\n" +
+            "    rule_name: 'Rejected Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'No rejected batches.',\n" +
+            "    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-003',\n" +
+            "    rule_name: 'Quarantined Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'No quarantined batches.',\n" +
+            "    explanation: 'Quarantined batches require explicit manual review before use.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'COLDCHAIN-001',\n" +
+            "    rule_name: 'Chain of Custody',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'Cold-chain integrity verified from source to destination.',\n" +
+            "    explanation: 'Cold-chain products must be transported and stored with unbroken temperature 
+capabilities.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'QTY-001',\n" +
+            "    rule_name: 'Quantity Consistency',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'Quantity is consistent with eligible inventory.',\n" +
+            "    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'CONSISTENCY-001',\n" +
+            "    rule_name: 'Cross-Agent Consistency',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'All upstream agents aligned.',\n" +
+            "    explanation: 'All preceding agents must agree on the feasibility of the plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'JURISDICTION-001',\n" +
+            "    rule_name: 'Jurisdictional Review',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Jurisdictional constraints satisfied or not applicable.',\n" +
+            "    explanation: 'Cross-border movements require external regulatory verification.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'DATA-001',\n" +
+            "    rule_name: 'Critical Data Freshness',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Data freshness within acceptable limits.',\n" +
+            "    explanation: 'Data older than 24 hours requires review.'\n" +
+            '  }\n' +
+            ']"',
+          messageFormat: undefined,
+          kind: 'Array',
+          value: [Array],
+          path: 'findings',
+          reason: TypeError: MongooseDocumentArray is not a constructor
+              at SchemaDocumentArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_m
+odules\mongoose\lib\schema\documentArray.js:413:13)
+              at SchemaDocumentArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1509:22)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+              at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+              at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+              at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+              at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\back
+end\agents\08_complianceGovernance\complianceAgent.js:19:24)
+              at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+              at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          valueType: 'Array'
+        },
+        blocking_issues: CastError: Cast to Array failed for value "[]" (type Array) at path "blocking_issues" because 
+of "TypeError"
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1556:9)
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+          stringValue: '"[]"',
+          messageFormat: undefined,
+          kind: 'Array',
+          value: [],
+          path: 'blocking_issues',
+          reason: TypeError: MongooseDocumentArray is not a constructor
+              at SchemaDocumentArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_m
+odules\mongoose\lib\schema\documentArray.js:413:13)
+              at SchemaDocumentArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1509:22)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+              at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+              at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+              at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+              at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\back
+end\agents\08_complianceGovernance\complianceAgent.js:19:24)
+              at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+              at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          valueType: 'Array'
+        },
+        warnings: CastError: Cast to Array failed for value "[]" (type Array) at path "warnings" because of "TypeError"
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1556:9)
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+          stringValue: '"[]"',
+          messageFormat: undefined,
+          kind: 'Array',
+          value: [],
+          path: 'warnings',
+          reason: TypeError: MongooseDocumentArray is not a constructor
+              at SchemaDocumentArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_m
+odules\mongoose\lib\schema\documentArray.js:413:13)
+              at SchemaDocumentArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1509:22)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+              at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+              at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+              at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+              at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\back
+end\agents\08_complianceGovernance\complianceAgent.js:19:24)
+              at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+              at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          valueType: 'Array'
+        },
+        review_required_items: CastError: Cast to Array failed for value "[]" (type Array) at path 
+"review_required_items" because of "TypeError"
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1556:9)
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+          stringValue: '"[]"',
+          messageFormat: undefined,
+          kind: 'Array',
+          value: [],
+          path: 'review_required_items',
+          reason: TypeError: MongooseDocumentArray is not a constructor
+              at SchemaDocumentArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_m
+odules\mongoose\lib\schema\documentArray.js:413:13)
+              at SchemaDocumentArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1509:22)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+              at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+              at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+              at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+              at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\back
+end\agents\08_complianceGovernance\complianceAgent.js:19:24)
+              at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+              at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          valueType: 'Array'
+        },
+        rule_results: CastError: Cast to Array failed for value "[
+          {
+            rule_id: 'SUPPLIER-001',
+            rule_name: 'Supplier Eligibility',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+          },
+          {
+            rule_id: 'FACILITY-001',
+            rule_name: 'Facility Eligibility',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Facilities FAC-A and FAC-DEST are active.'
+          },
+          {
+            rule_id: 'BATCH-001',
+            rule_name: 'Expired Batch',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'No expired batches.',
+            explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+          },
+          {
+            rule_id: 'BATCH-002',
+            rule_name: 'Rejected Batch',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'No rejected batches.',
+            explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+          },
+          {
+            rule_id: 'BATCH-003',
+            rule_name: 'Quarantined Batch',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'No quarantined batches.',
+            explanation: 'Quarantined batches require explicit manual review before use.'
+          },
+          {
+            rule_id: 'COLDCHAIN-001',
+            rule_name: 'Chain of Custody',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'Cold-chain integrity verified from source to destination.',
+            explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+          },
+          {
+            rule_id: 'QTY-001',
+            rule_name: 'Quantity Consistency',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'Quantity is consistent with eligible inventory.',
+            explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+          },
+          {
+            rule_id: 'CONSISTENCY-001',
+            rule_name: 'Cross-Agent Consistency',
+            result: 'PASS',
+            severity: 'BLOCKING',
+            evidence: 'All upstream agents aligned.',
+            explanation: 'All preceding agents must agree on the feasibility of the plan.'
+          },
+          {
+            rule_id: 'JURISDICTION-001',
+            rule_name: 'Jurisdictional Review',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Jurisdictional constraints satisfied or not applicable.',
+            explanation: 'Cross-border movements require external regulatory verification.'
+          },
+          {
+            rule_id: 'DATA-001',
+            rule_name: 'Critical Data Freshness',
+            result: 'PASS',
+            severity: 'REVIEW',
+            evidence: 'Data freshness within acceptable limits.',
+            explanation: 'Data older than 24 hours requires review.'
+          }
+        ]" (type Array) at path "rule_results" because of "TypeError"
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1556:9)
+            at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+            at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+            at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+            at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+            at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backen
+d\agents\08_complianceGovernance\complianceAgent.js:19:24)
+            at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+            at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+            at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+          stringValue: '"[\n' +
+            '  {\n' +
+            "    rule_id: 'SUPPLIER-001',\n" +
+            "    rule_name: 'Supplier Eligibility',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Supplier SUP-001 enterprise-configured eligible.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'FACILITY-001',\n" +
+            "    rule_name: 'Facility Eligibility',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Facilities FAC-A and FAC-DEST are active.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-001',\n" +
+            "    rule_name: 'Expired Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'No expired batches.',\n" +
+            "    explanation: 'Expired batches cannot be included in a proposed recovery plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-002',\n" +
+            "    rule_name: 'Rejected Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'No rejected batches.',\n" +
+            "    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'BATCH-003',\n" +
+            "    rule_name: 'Quarantined Batch',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'No quarantined batches.',\n" +
+            "    explanation: 'Quarantined batches require explicit manual review before use.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'COLDCHAIN-001',\n" +
+            "    rule_name: 'Chain of Custody',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'Cold-chain integrity verified from source to destination.',\n" +
+            "    explanation: 'Cold-chain products must be transported and stored with unbroken temperature 
+capabilities.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'QTY-001',\n" +
+            "    rule_name: 'Quantity Consistency',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'Quantity is consistent with eligible inventory.',\n" +
+            "    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'CONSISTENCY-001',\n" +
+            "    rule_name: 'Cross-Agent Consistency',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'BLOCKING',\n" +
+            "    evidence: 'All upstream agents aligned.',\n" +
+            "    explanation: 'All preceding agents must agree on the feasibility of the plan.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'JURISDICTION-001',\n" +
+            "    rule_name: 'Jurisdictional Review',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Jurisdictional constraints satisfied or not applicable.',\n" +
+            "    explanation: 'Cross-border movements require external regulatory verification.'\n" +
+            '  },\n' +
+            '  {\n' +
+            "    rule_id: 'DATA-001',\n" +
+            "    rule_name: 'Critical Data Freshness',\n" +
+            "    result: 'PASS',\n" +
+            "    severity: 'REVIEW',\n" +
+            "    evidence: 'Data freshness within acceptable limits.',\n" +
+            "    explanation: 'Data older than 24 hours requires review.'\n" +
+            '  }\n' +
+            ']"',
+          messageFormat: undefined,
+          kind: 'Array',
+          value: [Array],
+          path: 'rule_results',
+          reason: TypeError: MongooseDocumentArray is not a constructor
+              at SchemaDocumentArray.cast (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_m
+odules\mongoose\lib\schema\documentArray.js:413:13)
+              at SchemaDocumentArray.SchemaType.applySetters 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\schemaType.js:1399:12)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1509:22)
+              at model.$set 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:1198:16)
+              at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:182:12)
+              at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+              at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+              at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\back
+end\agents\08_complianceGovernance\complianceAgent.js:19:24)
+              at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+              at runTest 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          valueType: 'Array'
+        }
+      },
+      _message: 'ComplianceAnalysis validation failed'
+    }".
+
+    [0m [90m 17 |[39m       [36mconst[39m analysisId [33m=[39m [32m`CMP-${crypto.randomUUID()}`[39m[33m;[39m
+     [90m 18 |[39m
+    [31m[1m>[22m[39m[90m 19 |[39m       [36mconst[39m analysis [33m=[39m [36mnew[39m 
+[33mComplianceAnalysis[39m({
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 20 |[39m         compliance_analysis_id[33m:[39m analysisId[33m,[39m
+     [90m 21 |[39m         disruption_event_id[33m:[39m payload[33m.[39mdisruption_event_id[33m,[39m
+     [90m 22 |[39m         impact_analysis_id[33m:[39m payload[33m.[39mimpact_analysis_id [33m||[39m 
+[32m'UNKNOWN'[39m[33m,[39m[0m
+
+      at model.Document.invalidate (node_modules/mongoose/lib/document.js:3572:32)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:83:13)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        errors: {
+          evidence: TypeError: Cannot read properties of undefined (reading 'Array')
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:56)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          conflicts: TypeError: Cannot read properties of undefined (reading 'Array')
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:56)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          assumptions: TypeError: Cannot read properties of undefined (reading 'Array')
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:56)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          data_provenance: TypeError: Cannot read properties of undefined (reading 'Array')
+      at SchemaArray.cast (node_modules/mongoose/lib/schema/array.js:334:56)
+      at SchemaArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at SchemaArray.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          _id: TypeError: Right-hand side of 'instanceof' is not an object
+      at model.resetId (node_modules/mongoose/lib/schema/objectId.js:300:12)
+      at SchemaObjectId.SchemaType._applySetters (node_modules/mongoose/lib/schemaType.js:1369:20)
+      at SchemaObjectId.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1394:16)
+      at SchemaObjectId.getDefault (node_modules/mongoose/lib/schemaType.js:1340:25)
+      at applyDefaults (node_modules/mongoose/lib/helpers/document/applyDefaults.js:81:20)
+      at model.Document (node_modules/mongoose/lib/document.js:174:31)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+          findings: CastError: Cast to Array failed for value "[
+            {
+              rule_id: 'SUPPLIER-001',
+              rule_name: 'Supplier Eligibility',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+            },
+            {
+              rule_id: 'FACILITY-001',
+              rule_name: 'Facility Eligibility',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Facilities FAC-A and FAC-DEST are active.'
+            },
+            {
+              rule_id: 'BATCH-001',
+              rule_name: 'Expired Batch',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'No expired batches.',
+              explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+            },
+            {
+              rule_id: 'BATCH-002',
+              rule_name: 'Rejected Batch',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'No rejected batches.',
+              explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+            },
+            {
+              rule_id: 'BATCH-003',
+              rule_name: 'Quarantined Batch',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'No quarantined batches.',
+              explanation: 'Quarantined batches require explicit manual review before use.'
+            },
+            {
+              rule_id: 'COLDCHAIN-001',
+              rule_name: 'Chain of Custody',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'Cold-chain integrity verified from source to destination.',
+              explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+            },
+            {
+              rule_id: 'QTY-001',
+              rule_name: 'Quantity Consistency',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'Quantity is consistent with eligible inventory.',
+              explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+            },
+            {
+              rule_id: 'CONSISTENCY-001',
+              rule_name: 'Cross-Agent Consistency',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'All upstream agents aligned.',
+              explanation: 'All preceding agents must agree on the feasibility of the plan.'
+            },
+            {
+              rule_id: 'JURISDICTION-001',
+              rule_name: 'Jurisdictional Review',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Jurisdictional constraints satisfied or not applicable.',
+              explanation: 'Cross-border movements require external regulatory verification.'
+            },
+            {
+              rule_id: 'DATA-001',
+              rule_name: 'Critical Data Freshness',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Data freshness within acceptable limits.',
+              explanation: 'Data older than 24 hours requires review.'
+            }
+          ]" (type Array) at path "findings" because of "TypeError"
+      at model.$set (node_modules/mongoose/lib/document.js:1556:9)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+            stringValue: '"[\n' +
+              '  {\n' +
+              "    rule_id: 'SUPPLIER-001',\n" +
+              "    rule_name: 'Supplier Eligibility',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Supplier SUP-001 enterprise-configured eligible.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'FACILITY-001',\n" +
+              "    rule_name: 'Facility Eligibility',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Facilities FAC-A and FAC-DEST are active.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-001',\n" +
+              "    rule_name: 'Expired Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'No expired batches.',\n" +
+              "    explanation: 'Expired batches cannot be included in a proposed recovery plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-002',\n" +
+              "    rule_name: 'Rejected Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'No rejected batches.',\n" +
+              "    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-003',\n" +
+              "    rule_name: 'Quarantined Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'No quarantined batches.',\n" +
+              "    explanation: 'Quarantined batches require explicit manual review before use.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'COLDCHAIN-001',\n" +
+              "    rule_name: 'Chain of Custody',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'Cold-chain integrity verified from source to destination.',\n" +
+              "    explanation: 'Cold-chain products must be transported and stored with unbroken temperature 
+capabilities.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'QTY-001',\n" +
+              "    rule_name: 'Quantity Consistency',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'Quantity is consistent with eligible inventory.',\n" +
+              "    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'CONSISTENCY-001',\n" +
+              "    rule_name: 'Cross-Agent Consistency',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'All upstream agents aligned.',\n" +
+              "    explanation: 'All preceding agents must agree on the feasibility of the plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'JURISDICTION-001',\n" +
+              "    rule_name: 'Jurisdictional Review',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Jurisdictional constraints satisfied or not applicable.',\n" +
+              "    explanation: 'Cross-border movements require external regulatory verification.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'DATA-001',\n" +
+              "    rule_name: 'Critical Data Freshness',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Data freshness within acceptable limits.',\n" +
+              "    explanation: 'Data older than 24 hours requires review.'\n" +
+              '  }\n' +
+              ']"',
+            messageFormat: undefined,
+            kind: 'Array',
+            value: [Array],
+            path: 'findings',
+            reason: TypeError: MongooseDocumentArray is not a constructor
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:413:13)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+            valueType: 'Array'
+          },
+          blocking_issues: CastError: Cast to Array failed for value "[]" (type Array) at path "blocking_issues" 
+because of "TypeError"
+      at model.$set (node_modules/mongoose/lib/document.js:1556:9)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+            stringValue: '"[]"',
+            messageFormat: undefined,
+            kind: 'Array',
+            value: [],
+            path: 'blocking_issues',
+            reason: TypeError: MongooseDocumentArray is not a constructor
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:413:13)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+            valueType: 'Array'
+          },
+          warnings: CastError: Cast to Array failed for value "[]" (type Array) at path "warnings" because of 
+"TypeError"
+      at model.$set (node_modules/mongoose/lib/document.js:1556:9)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+            stringValue: '"[]"',
+            messageFormat: undefined,
+            kind: 'Array',
+            value: [],
+            path: 'warnings',
+            reason: TypeError: MongooseDocumentArray is not a constructor
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:413:13)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+            valueType: 'Array'
+          },
+          review_required_items: CastError: Cast to Array failed for value "[]" (type Array) at path 
+"review_required_items" because of "TypeError"
+      at model.$set (node_modules/mongoose/lib/document.js:1556:9)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+            stringValue: '"[]"',
+            messageFormat: undefined,
+            kind: 'Array',
+            value: [],
+            path: 'review_required_items',
+            reason: TypeError: MongooseDocumentArray is not a constructor
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:413:13)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+            valueType: 'Array'
+          },
+          rule_results: CastError: Cast to Array failed for value "[
+            {
+              rule_id: 'SUPPLIER-001',
+              rule_name: 'Supplier Eligibility',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+            },
+            {
+              rule_id: 'FACILITY-001',
+              rule_name: 'Facility Eligibility',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Facilities FAC-A and FAC-DEST are active.'
+            },
+            {
+              rule_id: 'BATCH-001',
+              rule_name: 'Expired Batch',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'No expired batches.',
+              explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+            },
+            {
+              rule_id: 'BATCH-002',
+              rule_name: 'Rejected Batch',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'No rejected batches.',
+              explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+            },
+            {
+              rule_id: 'BATCH-003',
+              rule_name: 'Quarantined Batch',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'No quarantined batches.',
+              explanation: 'Quarantined batches require explicit manual review before use.'
+            },
+            {
+              rule_id: 'COLDCHAIN-001',
+              rule_name: 'Chain of Custody',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'Cold-chain integrity verified from source to destination.',
+              explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+            },
+            {
+              rule_id: 'QTY-001',
+              rule_name: 'Quantity Consistency',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'Quantity is consistent with eligible inventory.',
+              explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+            },
+            {
+              rule_id: 'CONSISTENCY-001',
+              rule_name: 'Cross-Agent Consistency',
+              result: 'PASS',
+              severity: 'BLOCKING',
+              evidence: 'All upstream agents aligned.',
+              explanation: 'All preceding agents must agree on the feasibility of the plan.'
+            },
+            {
+              rule_id: 'JURISDICTION-001',
+              rule_name: 'Jurisdictional Review',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Jurisdictional constraints satisfied or not applicable.',
+              explanation: 'Cross-border movements require external regulatory verification.'
+            },
+            {
+              rule_id: 'DATA-001',
+              rule_name: 'Critical Data Freshness',
+              result: 'PASS',
+              severity: 'REVIEW',
+              evidence: 'Data freshness within acceptable limits.',
+              explanation: 'Data older than 24 hours requires review.'
+            }
+          ]" (type Array) at path "rule_results" because of "TypeError"
+      at model.$set (node_modules/mongoose/lib/document.js:1556:9)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+            stringValue: '"[\n' +
+              '  {\n' +
+              "    rule_id: 'SUPPLIER-001',\n" +
+              "    rule_name: 'Supplier Eligibility',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Supplier SUP-001 enterprise-configured eligible.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'FACILITY-001',\n" +
+              "    rule_name: 'Facility Eligibility',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Facilities FAC-A and FAC-DEST are active.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-001',\n" +
+              "    rule_name: 'Expired Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'No expired batches.',\n" +
+              "    explanation: 'Expired batches cannot be included in a proposed recovery plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-002',\n" +
+              "    rule_name: 'Rejected Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'No rejected batches.',\n" +
+              "    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'BATCH-003',\n" +
+              "    rule_name: 'Quarantined Batch',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'No quarantined batches.',\n" +
+              "    explanation: 'Quarantined batches require explicit manual review before use.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'COLDCHAIN-001',\n" +
+              "    rule_name: 'Chain of Custody',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'Cold-chain integrity verified from source to destination.',\n" +
+              "    explanation: 'Cold-chain products must be transported and stored with unbroken temperature 
+capabilities.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'QTY-001',\n" +
+              "    rule_name: 'Quantity Consistency',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'Quantity is consistent with eligible inventory.',\n" +
+              "    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'CONSISTENCY-001',\n" +
+              "    rule_name: 'Cross-Agent Consistency',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'BLOCKING',\n" +
+              "    evidence: 'All upstream agents aligned.',\n" +
+              "    explanation: 'All preceding agents must agree on the feasibility of the plan.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'JURISDICTION-001',\n" +
+              "    rule_name: 'Jurisdictional Review',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Jurisdictional constraints satisfied or not applicable.',\n" +
+              "    explanation: 'Cross-border movements require external regulatory verification.'\n" +
+              '  },\n' +
+              '  {\n' +
+              "    rule_id: 'DATA-001',\n" +
+              "    rule_name: 'Critical Data Freshness',\n" +
+              "    result: 'PASS',\n" +
+              "    severity: 'REVIEW',\n" +
+              "    evidence: 'Data freshness within acceptable limits.',\n" +
+              "    explanation: 'Data older than 24 hours requires review.'\n" +
+              '  }\n' +
+              ']"',
+            messageFormat: undefined,
+            kind: 'Array',
+            value: [Array],
+            path: 'rule_results',
+            reason: TypeError: MongooseDocumentArray is not a constructor
+      at SchemaDocumentArray.cast (node_modules/mongoose/lib/schema/documentArray.js:413:13)
+      at SchemaDocumentArray.SchemaType.applySetters (node_modules/mongoose/lib/schemaType.js:1399:12)
+      at model.$set (node_modules/mongoose/lib/document.js:1509:22)
+      at model.$set (node_modules/mongoose/lib/document.js:1198:16)
+      at model.Document (node_modules/mongoose/lib/document.js:182:12)
+      at model.Model (node_modules/mongoose/lib/model.js:143:12)
+      at new model (node_modules/mongoose/lib/model.js:5012:15)
+      at ComplianceAgent.runComplianceCheck (agents/08_complianceGovernance/complianceAgent.js:19:24)
+      at runComplianceCheck (tests/agent7.test.js:35:42)
+      at runTest (tests/agent7.test.js:51:22)
+      at processTicksAndRejections (node:internal/process/task_queues:105:5),
+            valueType: 'Array'
+          }
+        },
+        _message: 'ComplianceAnalysis validation failed'
+      }".
+      at ComplianceAgent.error [as runComplianceCheck] (agents/08_complianceGovernance/complianceAgent.js:61:15)
+      at runTest (tests/agent7.test.js:35:20)
+      at runTests (tests/agent7.test.js:51:16)
+
+ValidationError: ComplianceAnalysis validation failed: evidence: Cannot read properties of undefined (reading 
+'Array'), conflicts: Cannot read properties of undefined (reading 'Array'), assumptions: Cannot read properties of 
+undefined (reading 'Array'), data_provenance: Cannot read properties of undefined (reading 'Array'), _id: Right-hand 
+side of 'instanceof' is not an object, findings: Cast to Array failed for value "[
+  {
+    rule_id: 'SUPPLIER-001',
+    rule_name: 'Supplier Eligibility',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+  },
+  {
+    rule_id: 'FACILITY-001',
+    rule_name: 'Facility Eligibility',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Facilities FAC-A and FAC-DEST are active.'
+  },
+  {
+    rule_id: 'BATCH-001',
+    rule_name: 'Expired Batch',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'No expired batches.',
+    explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+  },
+  {
+    rule_id: 'BATCH-002',
+    rule_name: 'Rejected Batch',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'No rejected batches.',
+    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+  },
+  {
+    rule_id: 'BATCH-003',
+    rule_name: 'Quarantined Batch',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'No quarantined batches.',
+    explanation: 'Quarantined batches require explicit manual review before use.'
+  },
+  {
+    rule_id: 'COLDCHAIN-001',
+    rule_name: 'Chain of Custody',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'Cold-chain integrity verified from source to destination.',
+    explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+  },
+  {
+    rule_id: 'QTY-001',
+    rule_name: 'Quantity Consistency',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'Quantity is consistent with eligible inventory.',
+    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+  },
+  {
+    rule_id: 'CONSISTENCY-001',
+    rule_name: 'Cross-Agent Consistency',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'All upstream agents aligned.',
+    explanation: 'All preceding agents must agree on the feasibility of the plan.'
+  },
+  {
+    rule_id: 'JURISDICTION-001',
+    rule_name: 'Jurisdictional Review',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Jurisdictional constraints satisfied or not applicable.',
+    explanation: 'Cross-border movements require external regulatory verification.'
+  },
+  {
+    rule_id: 'DATA-001',
+    rule_name: 'Critical Data Freshness',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Data freshness within acceptable limits.',
+    explanation: 'Data older than 24 hours requires review.'
+  }
+]" (type Array) at path "findings" because of "TypeError", blocking_issues: Cast to Array failed for value "[]" (type 
+Array) at path "blocking_issues" because of "TypeError", warnings: Cast to Array failed for value "[]" (type Array) at 
+path "warnings" because of "TypeError", review_required_items: Cast to Array failed for value "[]" (type Array) at 
+path "review_required_items" because of "TypeError", rule_results: Cast to Array failed for value "[
+  {
+    rule_id: 'SUPPLIER-001',
+    rule_name: 'Supplier Eligibility',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Supplier SUP-001 enterprise-configured eligible.'
+  },
+  {
+    rule_id: 'FACILITY-001',
+    rule_name: 'Facility Eligibility',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Facilities FAC-A and FAC-DEST are active.'
+  },
+  {
+    rule_id: 'BATCH-001',
+    rule_name: 'Expired Batch',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'No expired batches.',
+    explanation: 'Expired batches cannot be included in a proposed recovery plan.'
+  },
+  {
+    rule_id: 'BATCH-002',
+    rule_name: 'Rejected Batch',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'No rejected batches.',
+    explanation: 'Rejected batches cannot be included in a proposed recovery plan.'
+  },
+  {
+    rule_id: 'BATCH-003',
+    rule_name: 'Quarantined Batch',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'No quarantined batches.',
+    explanation: 'Quarantined batches require explicit manual review before use.'
+  },
+  {
+    rule_id: 'COLDCHAIN-001',
+    rule_name: 'Chain of Custody',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'Cold-chain integrity verified from source to destination.',
+    explanation: 'Cold-chain products must be transported and stored with unbroken temperature capabilities.'
+  },
+  {
+    rule_id: 'QTY-001',
+    rule_name: 'Quantity Consistency',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'Quantity is consistent with eligible inventory.',
+    explanation: 'Proposed quantity must not exceed usable eligible batch quantities.'
+  },
+  {
+    rule_id: 'CONSISTENCY-001',
+    rule_name: 'Cross-Agent Consistency',
+    result: 'PASS',
+    severity: 'BLOCKING',
+    evidence: 'All upstream agents aligned.',
+    explanation: 'All preceding agents must agree on the feasibility of the plan.'
+  },
+  {
+    rule_id: 'JURISDICTION-001',
+    rule_name: 'Jurisdictional Review',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Jurisdictional constraints satisfied or not applicable.',
+    explanation: 'Cross-border movements require external regulatory verification.'
+  },
+  {
+    rule_id: 'DATA-001',
+    rule_name: 'Critical Data Freshness',
+    result: 'PASS',
+    severity: 'REVIEW',
+    evidence: 'Data freshness within acceptable limits.',
+    explanation: 'Data older than 24 hours requires review.'
+  }
+]" (type Array) at path "rule_results" because of "TypeError"
+    at model.Document.invalidate 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:3572:32)
+    at applyDefaults (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\h
+elpers\document\applyDefaults.js:83:13)
+    at model.Document 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\document.js:174:31)
+    at model.Model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:143:12)
+    at new model 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:5012:15)
+    at ComplianceAgent.runComplianceCheck (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\agents
+\08_complianceGovernance\complianceAgent.js:19:24)
+    at runComplianceCheck 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:35:42)
+    at runTest (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\tests\agent7.test.js:51:22)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+PASS tests/scenarioRegistry.test.js
+  ΓùÅ Console
+
+    console.log
+      Starting deterministic generation (Seed: 20260830)...
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:7:13)
+
+    console.log
+      
+      --- PART E2 VALIDATION ---
+
+      at InventoryBatchGenerator.log [as validateE2] (scripts/synthetic/inventoryBatchGenerator.js:340:17)
+
+    console.log
+      
+      --- PART E3 (NEPAL SCENARIO) VALIDATION ---
+
+      at NepalScenarioGenerator.log [as validateE3] (scripts/synthetic/nepalScenarioGenerator.js:168:17)
+
+    console.log
+      
+      --- PART G (PRODUCTION + DEMAND) VALIDATION ---
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:145:17)
+
+    console.log
+      PASS: ProductionOrders count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:154:21)
+
+    console.log
+      PASS: Demand count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:161:21)
+
+    console.log
+      PASS: Nepal critical vaccine production exists
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:234:21)
+
+    console.log
+      PASS: Nepal demand exists and is correctly structured
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:250:21)
+
+    console.log
+      PASS: Part E/F regression check passed.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:79:17)
+
+    console.log
+      Generated:
+          Facilities: 75
+          Suppliers: 41
+          Warehouses: 28
+          Products: 15
+          Materials: 26
+          Inventory: 68
+          Batches: 102
+          Demand: 41
+          Disruptions: 1
+          Production Orders: 41
+          Purchase Orders: 121
+          Shipments: 82
+          Routes: 70
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:82:13)
+
+    console.log
+      
+          --- E2 BATCH METRICS ---
+          Released: 90
+          Expired: 8
+          Quarantined: 3
+          Rejected: 1
+          Usable Qty: 3794098
+          Excluded Qty: 205358
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:97:13)
+
+    console.log
+      Part C and D generators pass constraint checks.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:114:30)
+
+FAIL tests/agent10.test.js (6.452 s)
+  ΓùÅ Console
+
+    console.log
+      Γùç injected env (5) from .env // tip: Γîÿ override existing { override: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      Γ£à MongoDB connected successfully
+
+      at log (config/db.js:12:13)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 1. Executive report generation
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 4 & 5. Provenance preservation and LIVE/SYNTHETIC separation
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 8. Incomplete outcome is NOT failed
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 11. Business vs Human Impact separation
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 17. Blockchain audit pending state
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 21. LLM cannot modify structured data (Agent 10 boundaries)
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 22. Report versioning preservation
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+  ΓùÅ Agent 10: Executive Intelligence & Reporting ΓÇ║ 23 & 24. PDF and JSON exports exist
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 10 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 11 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 12 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m
+     [90m 15 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent10.test.js:12:18)
+
+FAIL tests/agent9.test.js (8.739 s)
+  ΓùÅ Console
+
+    console.log
+      Γùç injected env (5) from .env // tip: Γîÿ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      Γ£à MongoDB connected successfully
+
+      at log (config/db.js:12:13)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 1. Valid outcome ingestion
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 3. Incomplete outcome (prediction without actual) 
+produces NO error
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 5. Zero division protection (actual=0)
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 31. Unauthorized execution prevention - endpoints exist 
+only for analysis
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 23. Safety regression blocks proposal approval
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+  ΓùÅ Agent 9: Continuous Learning boundaries and errors ΓÇ║ 10 & 12. Single vs Repeated deviation tracking
+
+    MongooseError: Can't call `openUri()` on an active connection with different connection strings. Make sure you 
+aren't calling `mongoose.connect()` multiple times. See: 
+https://mongoosejs.com/docs/connections.html#multiple_connections
+
+    [0m [90m 15 |[39m   mongoServer [33m=[39m [36mawait[39m 
+[33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m 16 |[39m   [36mconst[39m uri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+    [31m[1m>[22m[39m[90m 17 |[39m   [36mawait[39m mongoose[33m.[39mconnect(uri[33m,[39m { 
+useNewUrlParser[33m:[39m [36mtrue[39m[33m,[39m useUnifiedTopology[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 18 |[39m })[33m;[39m
+     [90m 19 |[39m
+     [90m 20 |[39m afterAll([36masync[39m () [33m=>[39m {[0m
+
+      at NativeConnection.createClient (node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:248:13)
+      at NativeConnection.openUri (node_modules/mongoose/lib/connection.js:1081:34)
+      at Mongoose.connect (node_modules/mongoose/lib/mongoose.js:475:15)
+      at Object.connect (tests/agent9.test.js:17:18)
+
+PASS tests/endToEnd.test.js (9.34 s)
+  ΓùÅ Console
+
+    console.log
+      
+      ≡ƒÜÇ STARTING PIPELINE: NEPAL_FLOOD_CRITICAL_VACCINE (SIMULATED)
+
+      at ResiliChainPipelineService.log [as startPipeline] (services/resilichainPipelineService.js:18:13)
+
+    console.log
+      
+      --- EXECUTING DECISION CYCLE FOR PIPELINE PL-1788090725150 ---
+
+      at ResiliChainPipelineService.log [as executePipeline] (services/resilichainPipelineService.js:50:15)
+
+    console.warn
+      Could not save signal to DB: ExternalSignal validation failed: source_name: Path `source_name` is required.
+
+    [0m [90m 14 |[39m       } [36mcatch[39m(err) {
+     [90m 15 |[39m          [36mif[39m (err[33m.[39mcode [33m===[39m [35m11000[39m) [36mreturn[39m 
+[36mnull[39m[33m;[39m [90m// Duplicate signal_id, ignore[39m
+    [31m[1m>[22m[39m[90m 16 |[39m          console[33m.[39mwarn([32m"Could not save signal to 
+DB:"[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 17 |[39m          global[33m.[39minMemoryEvents [33m=[39m global[33m.[39minMemoryEvents [33m||[39m 
+[][33m;[39m [90m// Fallback logic[39m
+     [90m 18 |[39m          savedSignal [33m=[39m signalData[33m;[39m [90m// Fallback to in-memory 
+processing[39m
+     [90m 19 |[39m       }[0m
+
+      at SignalIngestionService.warn [as processSignal] 
+(services/agent01_disruptionSensing/signalIngestionService.js:16:18)
+      at ResiliChainPipelineService.executePipeline (services/resilichainPipelineService.js:72:31)
+
+    console.error
+      Γ¥î [RECOVERY ERROR] Pipeline PL-1788090725150 failed: RecoveryOutcome validation failed: 
+guardian_validation_id: Path `guardian_validation_id` is required.
+
+    [0m [90m 359 |[39m
+     [90m 360 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 361 |[39m       console[33m.[39merror([32m`Γ¥î [RECOVERY ERROR] Pipeline 
+${pipeline_id} failed:`[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 362 |[39m       pipeline[33m.[39mstatus [33m=[39m [32m'FAILED'[39m[33m;[39m
+     [90m 363 |[39m       pipeline[33m.[39merror_code [33m=[39m [32m'EXECUTION_ERROR'[39m[33m;[39m
+     [90m 364 |[39m       pipeline[33m.[39merror_message [33m=[39m err[33m.[39mmessage[33m;[39m[0m
+
+      at ResiliChainPipelineService.error [as executeSimulatedRecovery] (services/resilichainPipelineService.js:361:15)
+
+    console.log
+      
+      ≡ƒÜÇ STARTING PIPELINE: NEPAL_FLOOD_CRITICAL_VACCINE (SIMULATED)
+
+      at ResiliChainPipelineService.log [as startPipeline] (services/resilichainPipelineService.js:18:13)
+
+    console.log
+      
+      --- EXECUTING DECISION CYCLE FOR PIPELINE PL-1788090729413 ---
+
+      at ResiliChainPipelineService.log [as executePipeline] (services/resilichainPipelineService.js:50:15)
+
+    console.warn
+      Could not save signal to DB: ExternalSignal validation failed: source_name: Path `source_name` is required.
+
+    [0m [90m 14 |[39m       } [36mcatch[39m(err) {
+     [90m 15 |[39m          [36mif[39m (err[33m.[39mcode [33m===[39m [35m11000[39m) [36mreturn[39m 
+[36mnull[39m[33m;[39m [90m// Duplicate signal_id, ignore[39m
+    [31m[1m>[22m[39m[90m 16 |[39m          console[33m.[39mwarn([32m"Could not save signal to 
+DB:"[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 17 |[39m          global[33m.[39minMemoryEvents [33m=[39m global[33m.[39minMemoryEvents [33m||[39m 
+[][33m;[39m [90m// Fallback logic[39m
+     [90m 18 |[39m          savedSignal [33m=[39m signalData[33m;[39m [90m// Fallback to in-memory 
+processing[39m
+     [90m 19 |[39m       }[0m
+
+      at SignalIngestionService.warn [as processSignal] 
+(services/agent01_disruptionSensing/signalIngestionService.js:16:18)
+      at ResiliChainPipelineService.executePipeline (services/resilichainPipelineService.js:72:31)
+
+    console.log
+      Starting deterministic generation (Seed: 20260830)...
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:7:13)
+
+    console.log
+      
+      --- PART E2 VALIDATION ---
+
+      at InventoryBatchGenerator.log [as validateE2] (scripts/synthetic/inventoryBatchGenerator.js:340:17)
+
+    console.log
+      
+      --- PART E3 (NEPAL SCENARIO) VALIDATION ---
+
+      at NepalScenarioGenerator.log [as validateE3] (scripts/synthetic/nepalScenarioGenerator.js:168:17)
+
+    console.log
+      
+      --- PART G (PRODUCTION + DEMAND) VALIDATION ---
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:145:17)
+
+    console.log
+      PASS: ProductionOrders count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:154:21)
+
+    console.log
+      PASS: Demand count is 41
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:161:21)
+
+    console.log
+      PASS: Nepal critical vaccine production exists
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:234:21)
+
+    console.log
+      PASS: Nepal demand exists and is correctly structured
+
+      at ProductionDemandGenerator.log [as validatePartG] (scripts/synthetic/productionDemandGenerator.js:250:21)
+
+    console.log
+      PASS: Part E/F regression check passed.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:79:17)
+
+    console.log
+      Generated:
+          Facilities: 75
+          Suppliers: 41
+          Warehouses: 28
+          Products: 15
+          Materials: 26
+          Inventory: 68
+          Batches: 102
+          Demand: 41
+          Disruptions: 1
+          Production Orders: 41
+          Purchase Orders: 121
+          Shipments: 82
+          Routes: 70
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:82:13)
+
+    console.log
+      
+          --- E2 BATCH METRICS ---
+          Released: 90
+          Expired: 8
+          Quarantined: 3
+          Rejected: 1
+          Usable Qty: 3794098
+          Excluded Qty: 205358
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:97:13)
+
+    console.log
+      Part C and D generators pass constraint checks.
+
+      at log (scripts/synthetic/generateSyntheticGraph.js:114:30)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Γ¥î [PIPELINE ERROR] Pipeline PL-1788090725150 failed: Client must be connected before running 
+operations".
+
+    [0m [90m 250 |[39m
+     [90m 251 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 252 |[39m       console[33m.[39merror([32m`Γ¥î [PIPELINE ERROR] Pipeline 
+${pipeline_id} failed:`[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 253 |[39m       pipeline[33m.[39mstatus [33m=[39m [32m'FAILED'[39m[33m;[39m
+     [90m 254 |[39m       pipeline[33m.[39merror_code [33m=[39m [32m'PIPELINE_ERROR'[39m[33m;[39m
+     [90m 255 |[39m       pipeline[33m.[39merror_message [33m=[39m err[33m.[39mmessage[33m;[39m[0m
+
+      at console.error (node_modules/@jest/console/build/index.js:124:10)
+      at ResiliChainPipelineService.error [as executePipeline] (services/resilichainPipelineService.js:252:15)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "MongoNotConnectedError: Client must be connected before running operations
+        at autoConnect (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb\src\
+operations\execute_operation.ts:147:13)
+        at executeOperation (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb
+\src\operations\execute_operation.ts:76:25)
+        at Collection.updateOne 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb\src\collection.ts:410:34)
+        at NativeCollection.<computed> [as updateOne] (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\ba
+ckend\node_modules\mongoose\lib\drivers\node-mongodb-native\collection.js:195:33)
+        at model.$__save 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:484:52)
+        at maybeTracedSave 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:676:7)
+        at ResiliChainPipelineService.executePipeline 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\services\resilichainPipelineService.js:256:7) {
+      errorLabelSet: Set(0) {}
+    }".
+
+      at autoConnect (node_modules/mongodb/src/operations/execute_operation.ts:147:13)
+      at executeOperation (node_modules/mongodb/src/operations/execute_operation.ts:76:25)
+      at Collection.updateOne (node_modules/mongodb/src/collection.ts:410:34)
+      at NativeCollection.<computed> [as updateOne] 
+(node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:195:33)
+      at model.$__save (node_modules/mongoose/lib/model.js:484:52)
+      at maybeTracedSave (node_modules/mongoose/lib/model.js:676:7)
+      at ResiliChainPipelineService.executePipeline (services/resilichainPipelineService.js:256:7) {
+        errorLabelSet: Set(0) {}
+      }".
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "Γ¥î [PIPELINE ERROR] Pipeline PL-1788090729413 failed: Client must be connected before running 
+operations".
+
+    [0m [90m 250 |[39m
+     [90m 251 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 252 |[39m       console[33m.[39merror([32m`Γ¥î [PIPELINE ERROR] Pipeline 
+${pipeline_id} failed:`[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 253 |[39m       pipeline[33m.[39mstatus [33m=[39m [32m'FAILED'[39m[33m;[39m
+     [90m 254 |[39m       pipeline[33m.[39merror_code [33m=[39m [32m'PIPELINE_ERROR'[39m[33m;[39m
+     [90m 255 |[39m       pipeline[33m.[39merror_message [33m=[39m err[33m.[39mmessage[33m;[39m[0m
+
+      at console.error (node_modules/@jest/console/build/index.js:124:10)
+      at ResiliChainPipelineService.error [as executePipeline] (services/resilichainPipelineService.js:252:15)
+
+
+  ΓùÅ  Cannot log after tests are done. Did you forget to wait for something async in your test?
+    Attempted to log "MongoNotConnectedError: Client must be connected before running operations
+        at autoConnect (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb\src\
+operations\execute_operation.ts:147:13)
+        at executeOperation (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb
+\src\operations\execute_operation.ts:76:25)
+        at Collection.updateOne 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongodb\src\collection.ts:410:34)
+        at NativeCollection.<computed> [as updateOne] (C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\ba
+ckend\node_modules\mongoose\lib\drivers\node-mongodb-native\collection.js:195:33)
+        at model.$__save 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:484:52)
+        at maybeTracedSave 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\node_modules\mongoose\lib\model.js:676:7)
+        at ResiliChainPipelineService.executePipeline 
+(C:\Users\Shivansh\.gemini\antigravity-ide\scratch\resilichain\backend\services\resilichainPipelineService.js:256:7) {
+      errorLabelSet: Set(0) {}
+    }".
+
+      at autoConnect (node_modules/mongodb/src/operations/execute_operation.ts:147:13)
+      at executeOperation (node_modules/mongodb/src/operations/execute_operation.ts:76:25)
+      at Collection.updateOne (node_modules/mongodb/src/collection.ts:410:34)
+      at NativeCollection.<computed> [as updateOne] 
+(node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:195:33)
+      at model.$__save (node_modules/mongoose/lib/model.js:484:52)
+      at maybeTracedSave (node_modules/mongoose/lib/model.js:676:7)
+      at ResiliChainPipelineService.executePipeline (services/resilichainPipelineService.js:256:7) {
+        errorLabelSet: Set(0) {}
+      }".
+
+PASS tests/finalDemo.test.js (10.487 s)
+  ΓùÅ Console
+
+    console.log
+      
+      ≡ƒÜÇ STARTING PIPELINE: NEPAL_FLOOD_CRITICAL_VACCINE (SIMULATED)
+
+      at ResiliChainPipelineService.log [as startPipeline] (services/resilichainPipelineService.js:18:13)
+
+    console.log
+      
+      --- EXECUTING DECISION CYCLE FOR PIPELINE PL-1788090724282 ---
+
+      at ResiliChainPipelineService.log [as executePipeline] (services/resilichainPipelineService.js:50:15)
+
+    console.warn
+      Could not save signal to DB: ExternalSignal validation failed: source_name: Path `source_name` is required.
+
+    [0m [90m 14 |[39m       } [36mcatch[39m(err) {
+     [90m 15 |[39m          [36mif[39m (err[33m.[39mcode [33m===[39m [35m11000[39m) [36mreturn[39m 
+[36mnull[39m[33m;[39m [90m// Duplicate signal_id, ignore[39m
+    [31m[1m>[22m[39m[90m 16 |[39m          console[33m.[39mwarn([32m"Could not save signal to 
+DB:"[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 17 |[39m          global[33m.[39minMemoryEvents [33m=[39m global[33m.[39minMemoryEvents [33m||[39m 
+[][33m;[39m [90m// Fallback logic[39m
+     [90m 18 |[39m          savedSignal [33m=[39m signalData[33m;[39m [90m// Fallback to in-memory 
+processing[39m
+     [90m 19 |[39m       }[0m
+
+      at SignalIngestionService.warn [as processSignal] 
+(services/agent01_disruptionSensing/signalIngestionService.js:16:18)
+      at ResiliChainPipelineService.executePipeline (services/resilichainPipelineService.js:72:31)
+
+    console.log
+      
+      ΓÜá∩╕Å  PIPELINE PAUSED: Pending Human Authorization for Pipeline PL-1788090724282
+
+      at ResiliChainPipelineService.log [as executePipeline] (services/resilichainPipelineService.js:249:15)
+
+
+Test Suites: 13 failed, 5 passed, 18 total
+Tests:       17 failed, 33 passed, 50 total
+Snapshots:   0 total
+Time:        14.818 s
+Ran all test suites.

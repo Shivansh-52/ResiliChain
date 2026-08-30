@@ -1,8 +1,7 @@
+import API_BASE from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Play } from 'lucide-react';
-
-const API_BASE = 'http://localhost:3000/api';
 
 const Simulator = () => {
   const [types, setTypes] = useState([]);

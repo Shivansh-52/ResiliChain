@@ -44,4 +44,3 @@ if (!rulesContent.includes('CONFIGURABLE PROTOTYPE EXPOSURE RULE')) {
 }
 
 console.log('All tests passed successfully!');
-process.exit(0);

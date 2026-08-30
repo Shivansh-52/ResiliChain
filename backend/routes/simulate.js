@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const signalIngestionService = require('../services/signalIngestionService');
+const signalIngestionService = require('../services/agent01_disruptionSensing/signalIngestionService');
 
 const SIMULATED_TYPES = [
   'Flood', 'Cyclone/Hurricane', 'Extreme Rainfall', 'Extreme Heat', 'Earthquake',

@@ -1,7 +1,6 @@
+import API_BASE from '../config';
 import React, { useState } from 'react';
 import axios from 'axios';
-
-const API_BASE = 'http://localhost:3000/api';
 
 const SmartRecommendationCenter = ({ recommendation, impact, onRefresh }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);

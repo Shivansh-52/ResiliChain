@@ -7,14 +7,21 @@ const ExecutiveReport = require('../models/ExecutiveReport');
 let mongoServer;
 
 beforeAll(async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
-  await mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true });
+  await mongoose.connect(uri);
 });
 
 afterAll(async () => {
-  await mongoose.disconnect();
-  await mongoServer.stop();
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
+  if (typeof mongoServer !== 'undefined' && mongoServer) {
+    await mongoServer.stop();
+  }
 });
 
 afterEach(async () => {

@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const pipelineRunSchema = new mongoose.Schema({
   pipeline_id: { type: String, required: true, unique: true },
-  scenario: { type: String, enum: ['LIVE_DISRUPTION', 'NEPAL_FLOOD_CRITICAL_VACCINE'] },
+  scenario: { type: String },
   mode: { type: String, enum: ['LIVE', 'SIMULATED'] },
 
   status: { 
@@ -19,9 +19,9 @@ const pipelineRunSchema = new mongoose.Schema({
   current_stage: { 
     type: String, 
     enum: [
-      'SENSE', 'UNDERSTAND', 'PLAN', 'RECOMMEND', 'LOGISTICS', 
-      'INVENTORY', 'COMPLIANCE', 'GUARDIAN', 'HUMAN', 'RECOVER', 
-      'MEASURE', 'LEARN', 'ADAPT', 'REPORT'
+      'DISRUPTION_SENSING', 'IMPACT_ANALYSIS', 'SUPPLIER', 'LOGISTICS', 
+      'INVENTORY', 'PRODUCTION_PLANNING', 'SCENARIO_PLANNING', 'COMPLIANCE_GOVERNANCE', 
+      'GUARDIAN_VALIDATION', 'HUMAN', 'RECOVER', 'MEASURE', 'LEARN', 'ADAPT', 'REPORT'
     ] 
   },
 
@@ -33,8 +33,10 @@ const pipelineRunSchema = new mongoose.Schema({
   impact_analysis_id: { type: String },
   scenario_planning_id: { type: String },
   recommendation_id: { type: String },
+  supplier_analysis_id: { type: String },
   logistics_analysis_id: { type: String },
   inventory_optimization_id: { type: String },
+  production_analysis_id: { type: String },
   compliance_analysis_id: { type: String },
   guardian_validation_id: { type: String },
 

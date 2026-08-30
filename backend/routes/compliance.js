@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const complianceAgent = require('../agents/compliance/complianceAgent');
+const complianceAgent = require('../agents/08_complianceGovernance/complianceAgent');
 const ComplianceAnalysis = require('../models/ComplianceAnalysis');
 
 // POST /api/compliance/:recommendationId (trigger analysis)

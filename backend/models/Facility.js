@@ -31,7 +31,9 @@ const facilitySchema = new mongoose.Schema({
     enum: ['EXACT', 'CITY_LEVEL', 'PORT_LEVEL', 'AIRPORT_LEVEL'],
     default: 'EXACT'
   },
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Facility', facilitySchema);

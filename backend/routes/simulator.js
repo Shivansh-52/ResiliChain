@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const signalIngestionService = require('../services/signalIngestionService');
+const signalIngestionService = require('../services/agent01_disruptionSensing/signalIngestionService');
 const ExternalSignal = require('../models/ExternalSignal');
 
 router.post('/nepal-flood', async (req, res) => {

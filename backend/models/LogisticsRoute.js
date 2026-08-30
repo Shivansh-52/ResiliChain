@@ -26,6 +26,8 @@ const logisticsRouteSchema = new mongoose.Schema({
   exposure_zones: [{ type: String }],
   status: { type: String, default: 'ACTIVE' },
   data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
   source: { type: String, default: 'LogisticsConfig' },
   last_updated: { type: Date, default: Date.now }
 });

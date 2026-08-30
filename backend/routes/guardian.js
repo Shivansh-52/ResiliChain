@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const guardianAgent = require('../agents/guardian/guardianAgent');
+const guardianAgent = require('../agents/09_guardianValidation/guardianAgent');
 const GuardianValidation = require('../models/GuardianValidation');
 
 // POST /api/guardian/:recommendationId/validate

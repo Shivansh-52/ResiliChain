@@ -1,4 +1,4 @@
-const severityEngine = require('../agents/disruption/severityEngine');
+const severityEngine = require('../agents/01_disruptionSensing/severityEngine');
 
 describe('Severity Engine', () => {
   it('should base initial severity on LLM estimate', () => {

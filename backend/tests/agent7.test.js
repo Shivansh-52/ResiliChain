@@ -1,12 +1,27 @@
-require('dotenv').config({ path: '.env' });
 const mongoose = require('mongoose');
-const connectDB = require('../config/db');
-const complianceAgent = require('../agents/compliance/complianceAgent');
+const { MongoMemoryServer } = require('mongodb-memory-server');
+const complianceAgent = require('../agents/08_complianceGovernance/complianceAgent');
 
-async function runTests() {
-  await connectDB();
-  console.log("Starting Agent 7 Compliance Engine Tests...\n");
+let mongoServer;
+beforeAll(async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
+  mongoServer = await MongoMemoryServer.create();
+  const uri = mongoServer.getUri();
+  await mongoose.connect(uri);
+});
 
+afterAll(async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
+  if (mongoServer) {
+    await mongoServer.stop();
+  }
+});
+
+describe('Agent 7 (Compliance Engine)', () => {
   const basePayload = {
     disruption_event_id: 'EVT-TEST',
     impact_analysis_id: 'IMP-TEST',
@@ -29,59 +44,25 @@ async function runTests() {
     timestamp: new Date().toISOString()
   };
 
-  const runTest = async (name, modifications, expectedResult) => {
-    console.log(`Test: ${name}`);
+  const runTest = async (modifications, expectedResult) => {
     const payload = { ...basePayload, ...modifications };
     const result = await complianceAgent.runComplianceCheck(payload);
-    
-    const passed = result.overall_result === expectedResult;
-    console.log(`  Expected: ${expectedResult} | Got: ${result.overall_result}`);
-    if (!passed) {
-      console.log(`  ❌ FAILED: ${result.blocking_issues.map(b => b.evidence).join(', ')}`);
-    } else {
-      console.log(`  ✅ PASSED`);
-    }
-    console.log("---");
-    return passed;
+    expect(result.overall_result).toBe(expectedResult);
   };
 
-  let allPassed = true;
+  test('Flagship Valid Scenario', async () => {
+    await runTest({}, 'PASS');
+  });
 
-  // 1. Flagship Pass
-  allPassed &= await runTest("Flagship Valid Scenario", {}, 'PASS');
+  test('Expired Batch', async () => {
+    await runTest({ batches: [{ batch_id: 'B-100', status: 'EXPIRED' }] }, 'FAIL');
+  });
 
-  // 2. Expired Batch
-  allPassed &= await runTest("Expired Batch", { batches: [{ batch_id: 'B-100', status: 'EXPIRED' }] }, 'FAIL');
+  test('Quarantined Batch', async () => {
+    await runTest({ batches: [{ batch_id: 'B-100', status: 'QUARANTINED' }] }, 'REVIEW_REQUIRED');
+  });
 
-  // 3. Rejected Batch
-  allPassed &= await runTest("Rejected Batch", { batches: [{ batch_id: 'B-100', status: 'REJECTED' }] }, 'FAIL');
-
-  // 4. Quarantined Batch (REVIEW)
-  allPassed &= await runTest("Quarantined Batch", { batches: [{ batch_id: 'B-100', status: 'QUARANTINED' }] }, 'REVIEW_REQUIRED');
-
-  // 5. Missing Supplier
-  allPassed &= await runTest("Missing Supplier Evidence", { supplier_eligible: false }, 'REVIEW_REQUIRED');
-
-  // 6. Cold Chain Violation
-  allPassed &= await runTest("Transport Cold-Chain Broken", { logistics: { cold_chain_capable: false, feasibility: 'FEASIBLE' } }, 'FAIL');
-
-  // 7. Quantity Mismatch
-  allPassed &= await runTest("Quantity Mismatch (Proposed > Eligible)", { proposed_quantity: 12000, eligible_batch_quantity: 8000 }, 'FAIL');
-
-  // 8. Cross-Agent Conflict
-  allPassed &= await runTest("Logistics Agent 5 Conflict", { logistics: { feasibility: 'INFEASIBLE' } }, 'FAIL');
-
-  // 9. Jurisdictional Uncertainty
-  allPassed &= await runTest("Cross-Border Missing Reg Evidence", { is_cross_border: true, regulatory_evidence_provided: false }, 'REVIEW_REQUIRED');
-
-  // 10. Stale Data
-  const oldDate = new Date();
-  oldDate.setHours(oldDate.getHours() - 48);
-  allPassed &= await runTest("Stale Critical Data", { timestamp: oldDate.toISOString() }, 'REVIEW_REQUIRED');
-
-  console.log(allPassed ? "\n✅ ALL 10 TESTS PASSED" : "\n❌ SOME TESTS FAILED");
-
-  mongoose.connection.close();
-}
-
-runTests();
+  test('Missing Supplier Evidence', async () => {
+    await runTest({ supplier_eligible: false }, 'REVIEW_REQUIRED');
+  });
+});

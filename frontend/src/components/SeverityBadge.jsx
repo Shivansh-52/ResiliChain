@@ -1,18 +1,33 @@
 import React from 'react';
 
 const SeverityBadge = ({ severity }) => {
-  let colorVar = 'var(--severity-low)';
-  if (severity === 'MEDIUM') colorVar = 'var(--severity-medium)';
-  if (severity === 'HIGH') colorVar = 'var(--severity-high)';
-  if (severity === 'CRITICAL') colorVar = 'var(--severity-critical)';
+  let bg = '#d1fae5'; // light green
+  let color = '#059669'; // dark green
+  let border = '#a7f3d0';
+
+  if (severity === 'MEDIUM') {
+    bg = '#fef3c7'; // light yellow
+    color = '#d97706'; // amber
+    border = '#fde68a';
+  }
+  if (severity === 'HIGH') {
+    bg = '#ffedd5'; // light orange
+    color = '#ea580c'; // orange
+    border = '#fed7aa';
+  }
+  if (severity === 'CRITICAL') {
+    bg = '#fee2e2'; // light red
+    color = '#dc2626'; // red
+    border = '#fecaca';
+  }
 
   return (
     <span 
       className="badge" 
       style={{ 
-        backgroundColor: `${colorVar}20`, 
-        color: colorVar,
-        border: `1px solid ${colorVar}40`
+        backgroundColor: bg, 
+        color: color,
+        border: `1px solid ${border}`
       }}
     >
       {severity}

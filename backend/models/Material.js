@@ -14,7 +14,9 @@ const materialSchema = new mongoose.Schema({
   lead_time: { type: Number, required: true },
   approved_supplier_ids: [{ type: String }],
   required_for_products: [{ type: String }],
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 });
 
 module.exports = mongoose.model('Material', materialSchema);

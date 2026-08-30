@@ -1,8 +1,7 @@
+import API_BASE from '../config';
 import React, { useState } from 'react';
 import { Shield, ShieldAlert, CheckCircle, XCircle, AlertTriangle, Key, Cpu, Info, Database, FileSignature } from 'lucide-react';
 import axios from 'axios';
-
-const API_BASE = 'http://localhost:3000/api';
 
 const CheckBadge = ({ result }) => {
   switch (result) {

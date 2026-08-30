@@ -19,6 +19,7 @@ const guardianRouter = require('./routes/guardian');
 const learningRouter = require('./routes/learning');
 const reportingRouter = require('./routes/reporting');
 const pipelineRouter = require('./routes/pipeline');
+const scenariosRouter = require('./routes/scenarios');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -53,6 +54,7 @@ app.use('/api/guardian', guardianRouter);
 app.use('/api/learning', learningRouter);
 app.use('/api/reporting', reportingRouter);
 app.use('/api/pipeline', pipelineRouter);
+app.use('/api/scenarios', scenariosRouter);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

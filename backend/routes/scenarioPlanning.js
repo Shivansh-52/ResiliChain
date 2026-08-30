@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const ScenarioPlanningResult = require('../models/ScenarioPlanningResult');
 const ImpactAnalysis = require('../models/ImpactAnalysis');
-const scenarioPlanningAgent = require('../agents/scenarioPlanning/scenarioPlanningAgent');
+const scenarioPlanningAgent = require('../agents/07_scenarioPlanning/scenarioPlanningAgent');
 
 // Generate Scenarios Manually
 router.post('/:impactAnalysisId', async (req, res) => {

@@ -22,7 +22,9 @@ const shipmentSchema = new mongoose.Schema({
   required_temperature_min: { type: Number },
   required_temperature_max: { type: Number },
   maximum_transit_duration_hours: { type: Number },
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 });
 
 module.exports = mongoose.model('Shipment', shipmentSchema);

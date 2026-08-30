@@ -28,10 +28,10 @@ const complianceAnalysisSchema = new mongoose.Schema({
   review_required_items: [ruleResultSchema],
   rule_results: [ruleResultSchema],
   
-  evidence: [{ type: String }],
-  conflicts: [{ type: String }],
-  assumptions: [{ type: String }],
-  data_provenance: [{ type: String }],
+  evidence: [String],
+  conflicts: [String],
+  assumptions: [String],
+  data_provenance: [String],
   
   configuration_version: { type: String, required: true },
   data_mode: { type: String, default: 'SYNTHETIC' },

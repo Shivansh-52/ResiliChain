@@ -1,3 +1,4 @@
+import API_BASE from '../config';
 import React, { useState, useEffect } from 'react';
 import { Card, Table, Tag, Typography, Button, Spin, Alert, Row, Col, Progress, Tabs, Modal, Steps } from 'antd';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, AreaChart, Area } from 'recharts';
@@ -22,8 +23,8 @@ const ContinuousLearningCenter = () => {
     try {
       setLoading(true);
       const [sigRes, propRes] = await Promise.all([
-        axios.get('http://localhost:3000/api/learning/signals'),
-        axios.get('http://localhost:3000/api/learning/proposals')
+        axios.get(`${API_BASE}/learning/signals`),
+        axios.get(`${API_BASE}/learning/proposals`)
       ]);
       setSignals(sigRes.data);
       setProposals(propRes.data);
@@ -36,14 +37,14 @@ const ContinuousLearningCenter = () => {
 
   const handleBacktest = async (proposalId) => {
     try {
-      await axios.post(`http://localhost:3000/api/learning/proposals/${proposalId}/backtest`);
+      await axios.post(`${API_BASE}/learning/proposals/${proposalId}/backtest`);
       fetchLearningData();
     } catch (e) { console.error(e); }
   };
 
   const handleApprove = async (proposalId) => {
     try {
-      await axios.post(`http://localhost:3000/api/learning/proposals/${proposalId}/approve`);
+      await axios.post(`${API_BASE}/learning/proposals/${proposalId}/approve`);
       fetchLearningData();
       setActiveProposal(null);
     } catch (e) {
@@ -53,7 +54,7 @@ const ContinuousLearningCenter = () => {
 
   const handleRollback = async (proposalId) => {
     try {
-      await axios.post(`http://localhost:3000/api/learning/proposals/${proposalId}/rollback`);
+      await axios.post(`${API_BASE}/learning/proposals/${proposalId}/rollback`);
       fetchLearningData();
     } catch (e) { console.error(e); }
   };

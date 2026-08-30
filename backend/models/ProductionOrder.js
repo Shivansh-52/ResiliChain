@@ -17,7 +17,9 @@ const productionOrderSchema = new mongoose.Schema({
     required: true 
   },
   status: { type: String, required: true }, // e.g., 'PLANNED', 'IN_PROGRESS'
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 });
 
 module.exports = mongoose.model('ProductionOrder', productionOrderSchema);

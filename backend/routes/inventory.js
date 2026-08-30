@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const inventoryAgent = require('../agents/inventory/inventoryAgent');
+const inventoryAgent = require('../agents/05_inventory/inventoryAgent');
 const InventoryOptimization = require('../models/InventoryOptimization');
 
 router.post('/:scenarioAnalysisId', async (req, res) => {

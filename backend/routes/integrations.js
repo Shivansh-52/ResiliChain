@@ -7,7 +7,7 @@ const wtoAdapter = require('../adapters/wto/wtoAdapter');
 const usgsAdapter = require('../adapters/disaster/usgsAdapter');
 const openSkyAdapter = require('../adapters/aviation/openSkyAdapter');
 const IntegrationStatus = require('../models/IntegrationStatus');
-const signalIngestionService = require('../services/signalIngestionService');
+const signalIngestionService = require('../services/agent01_disruptionSensing/signalIngestionService');
 
 router.get('/status', async (req, res) => {
   // Return current state of integrations

@@ -13,7 +13,9 @@ const purchaseOrderSchema = new mongoose.Schema({
     enum: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'],
     required: true 
   },
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 });
 
 module.exports = mongoose.model('PurchaseOrder', purchaseOrderSchema);

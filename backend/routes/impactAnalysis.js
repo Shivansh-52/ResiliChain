@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const ImpactAnalysis = require('../models/ImpactAnalysis');
 const DisruptionEvent = require('../models/DisruptionEvent');
-const businessImpactAgent = require('../agents/businessImpact/businessImpactAgent');
+const businessImpactAgent = require('../agents/02_impactAnalysis/businessImpactAgent');
 
 // Trigger Manual Analysis
 router.post('/:disruptionEventId', async (req, res) => {

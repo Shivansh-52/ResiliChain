@@ -1,3 +1,4 @@
+import API_BASE from '../config';
 import React, { useState, useEffect } from 'react';
 import { Card, Typography, Row, Col, Tag, Button, Steps, Timeline, Tabs, Alert, Statistic, Spin, Divider } from 'antd';
 import { DownloadOutlined, SafetyCertificateOutlined, WarningOutlined, ExperimentOutlined, UserOutlined, ClockCircleOutlined, LinkOutlined, FileTextOutlined } from '@ant-design/icons';
@@ -20,11 +21,11 @@ const ExecutiveIntelligenceCenter = () => {
     try {
       setLoading(true);
       // Fetch Dashboard KPIs
-      const dashRes = await axios.get('http://localhost:3000/api/reporting/dashboard');
+      const dashRes = await axios.get(`${API_BASE}/reporting/dashboard`);
       setDashboard(dashRes.data);
       
       // Generate & fetch end-to-end report for a disruption (simulating EVT-001)
-      const reportRes = await axios.post('http://localhost:3000/api/reporting/EVT-001/generate');
+      const reportRes = await axios.post(`${API_BASE}/reporting/EVT-001/generate`);
       setReport(reportRes.data);
     } catch (e) {
       console.error(e);

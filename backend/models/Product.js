@@ -16,7 +16,9 @@ const productSchema = new mongoose.Schema({
   temperature_sensitive: { type: Boolean, default: false },
   cold_chain_required: { type: Boolean, default: false },
   shelf_life_days: { type: Number, required: true },
-  data_mode: { type: String, default: 'SYNTHETIC' }
+  data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
 });
 
 module.exports = mongoose.model('Product', productSchema);

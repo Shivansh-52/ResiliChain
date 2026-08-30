@@ -18,6 +18,8 @@ const inventorySchema = new mongoose.Schema({
   cold_chain_supported: { type: Boolean, default: false },
   last_updated: { type: Date, default: Date.now },
   data_mode: { type: String, default: 'SYNTHETIC' },
+  dataset_id: { type: String },
+  seed_version: { type: String },
   freshness_status: { type: String, enum: ['FRESH', 'STALE', 'UNKNOWN'], default: 'FRESH' }
 });
 

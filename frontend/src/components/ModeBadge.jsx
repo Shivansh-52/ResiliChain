@@ -1,24 +1,28 @@
 import React from 'react';
 
 const ModeBadge = ({ mode }) => {
-  let bg = 'rgba(255,255,255,0.1)';
-  let color = 'var(--text-secondary)';
+  let bg = '#f1f5f9';
+  let color = '#475569';
+  let border = '#e2e8f0';
   
   if (mode === 'LIVE') {
-    bg = 'rgba(52, 211, 153, 0.1)'; // green
-    color = '#34d399';
+    bg = '#d1fae5'; // green
+    color = '#059669';
+    border = '#a7f3d0';
   } else if (mode === 'SIMULATED') {
-    bg = 'rgba(139, 92, 246, 0.1)'; // purple
-    color = '#8b5cf6';
+    bg = '#f3e8ff'; // purple
+    color = '#7e22ce';
+    border = '#e9d5ff';
   } else if (mode === 'SYNTHETIC') {
-    bg = 'rgba(59, 130, 246, 0.1)'; // blue
-    color = '#3b82f6';
+    bg = '#dbeafe'; // blue
+    color = '#2563eb';
+    border = '#bfdbfe';
   }
 
   return (
     <span 
       className="badge" 
-      style={{ backgroundColor: bg, color: color, border: `1px solid ${color}40` }}
+      style={{ backgroundColor: bg, color: color, border: `1px solid ${border}` }}
     >
       {mode}
     </span>

@@ -1,3 +1,4 @@
+import API_BASE from '../config';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -10,8 +11,6 @@ import LogisticsResilienceCenter from '../components/LogisticsResilienceCenter';
 import InventoryOptimizationCenter from '../components/InventoryOptimizationCenter';
 import ComplianceGovernanceCenter from '../components/ComplianceGovernanceCenter';
 import GuardianValidationCenter from '../components/GuardianValidationCenter';
-
-const API_BASE = 'http://localhost:3000/api';
 
 const DisruptionDetail = () => {
   const { id } = useParams();

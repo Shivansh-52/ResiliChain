@@ -1,4 +1,4 @@
-const disruptionAgent = require('./agents/disruption/disruptionAgent');
+const disruptionAgent = require('./agents/01_disruptionSensing/disruptionAgent');
 require('dotenv').config();
 
 async function test() {
