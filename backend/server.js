@@ -63,7 +63,7 @@ const frontendDistPath = path.join(__dirname, '../frontend/dist');
 if (fs.existsSync(frontendDistPath)) {
   console.log('Serving static files from:', frontendDistPath);
   app.use(express.static(frontendDistPath));
-  app.get('/(.*)', (req, res) => {
+  app.get(/.*/, (req, res) => {
     res.sendFile(path.join(frontendDistPath, 'index.html'));
   });
 }
